@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Luxe Fragrances</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page auth active">
+        <div class="card">
+            <h1 class="logo">✨ Luxe Fragrances</h1>
+            <h2>Create Account</h2>
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="pass" placeholder="Password" required>
+            <button class="btn" onclick="signup()">Sign Up</button>
+            <p><a href="login.html">Already have account? Login</a></p>
+        </div>
+    </div>
+    <script>
+        function signup(){
+            const name=document.getElementById('name').value;
+            const email=document.getElementById('email').value;
+            const pass=document.getElementById('pass').value;
+            const users=JSON.parse(localStorage.getItem('users')||'[]');
+            if(users.find(u=>u.email===email)){alert('User exists!');return}
+            users.push({name,email,pass});
+            localStorage.setItem('users',JSON.stringify(users));
+            alert('Account created!');
+            window.location.href='login.html';
+        }
+    </script>
+</body>
+</html>

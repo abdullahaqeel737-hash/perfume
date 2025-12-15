@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Luxe Fragrances</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page auth active">
+        <div class="card">
+            <h1 class="logo">✨ Luxe Fragrances</h1>
+            <h2>Welcome Back</h2>
+            <input type="email" id="loginEmail" placeholder="Email" required>
+            <input type="password" id="loginPass" placeholder="Password" required>
+            <button class="btn" onclick="login()">Login</button>
+            <p><a href="signup.html">Don't have account? Sign Up</a></p>
+        </div>
+    </div>
+    <script>
+        function login(){
+            const email=document.getElementById('loginEmail').value;
+            const pass=document.getElementById('loginPass').value;
+            const users=JSON.parse(localStorage.getItem('users')||'[]');
+            const user=users.find(u=>u.email===email&&u.pass===pass);
+            if(user){
+                localStorage.setItem('currentUser',JSON.stringify(user));
+                window.location.href='shop.html';
+            }else{
+                alert('Invalid credentials!');
+            }
+        }
+    </script>
+</body>
+</html>

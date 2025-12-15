@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Fragrances - Premium Perfume Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Lato:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Discover premium fragrances and luxury perfumes. Shop authentic designer scents with fast delivery across Pakistan.">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo" ondblclick="openAdminPanel()">
+                <h1>LUXE FRAGRANCES</h1>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" onclick="showHome()">Home</a></li>
+                <li><a href="#collection" onclick="showCollection()">Collection</a></li>
+                <li><a href="#about" onclick="showAbout()">About</a></li>
+                <li><a href="#contact" onclick="showContact()">Contact</a></li>
+                <li><a href="#" onclick="showAuth()" id="auth-link">Login</a></li>
+                <li><a href="#" onclick="toggleTheme()" id="theme-toggle">🌙 Dark</a></li>
+                <li><a href="#" onclick="showCart()" class="cart-icon">🛒 <span id="cart-count">0</span></a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Discover Your Signature Fragrance</h1>
+                    <p>Explore our curated collection of premium perfumes and luxury fragrances from around the world</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="showCollection()">Shop Now</button>
+                        <button class="btn-secondary" onclick="contactWhatsApp()">Contact on WhatsApp</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&h=800&fit=crop&crop=center" alt="Premium Perfume" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories" id="categories">
+            <div class="container">
+                <h2 class="section-title">Shop by Category</h2>
+                <div class="category-grid">
+                    <div class="category-card" onclick="filterByCategory('men')">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400&h=400&fit=crop" alt="Men's Fragrances" loading="lazy">
+                        </div>
+                        <h3>Men</h3>
+                        <p>Bold & Sophisticated</p>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('women')">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59db9?w=400&h=400&fit=crop" alt="Women's Fragrances" loading="lazy">
+                        </div>
+                        <h3>Women</h3>
+                        <p>Elegant & Alluring</p>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('unisex')">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1563170351-be82bc888aa4?w=400&h=400&fit=crop" alt="Unisex Fragrances" loading="lazy">
+                        </div>
+                        <h3>Unisex</h3>
+                        <p>Versatile & Modern</p>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('mists')">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400&h=400&fit=crop" alt="Body Mists" loading="lazy">
+                        </div>
+                        <h3>Body Mists</h3>
+                        <p>Light & Refreshing</p>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('candles')">
+                        <div class="category-image">
+                            <img src="https://images.unsplash.com/photo-1602874801006-8e0c8fb75ac9?w=400&h=400&fit=crop" alt="Scented Candles" loading="lazy">
+                        </div>
+                        <h3>Candles</h3>
+                        <p>Ambient & Luxurious</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Collection -->
+        <section class="featured-collection">
+            <div class="container">
+                <h2 class="section-title">Featured Collection</h2>
+                <div class="featured-grid" id="featured-products">
+                    <!-- Featured products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Crafting Luxury Since 2020</h2>
+                        <p>At Luxe Fragrances, we believe that a signature scent is more than just a fragrance—it's an expression of your unique personality and style. Our carefully curated collection features the finest perfumes from renowned houses and emerging artisans.</p>
+                        <p>Each fragrance in our collection is selected for its exceptional quality, unique character, and ability to create lasting memories. From fresh citrus notes to deep, mysterious orientals, we offer scents that speak to every preference and occasion.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600&h=400&fit=crop" alt="Perfume Laboratory" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <h2 class="section-title">Get in Touch</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <h3>WhatsApp</h3>
+                            <p>+92 331 5535280</p>
+                            <button class="btn-secondary" onclick="contactWhatsApp()">Chat Now</button>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Email</h3>
+                            <p>support@luxefragrances.com</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Delivery</h3>
+                            <p>Premium Fragrances. Delivered Across Pakistan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Collection Page -->
+    <div id="collection" class="page">
+        <div class="collection-header">
+            <div class="container">
+                <h1>Our Collection</h1>
+                <p>Discover premium fragrances crafted for the discerning individual</p>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="collection-controls">
+                <div class="filters">
+                    <select id="categoryFilter" onchange="applyFilters()">
+                        <option value="">All Categories</option>
+                        <option value="men">Men</option>
+                        <option value="women">Women</option>
+                        <option value="unisex">Unisex</option>
+                        <option value="mists">Body Mists</option>
+                        <option value="candles">Candles</option>
+                    </select>
+                    <select id="priceFilter" onchange="applyFilters()">
+                        <option value="">All Prices</option>
+                        <option value="0-2000">Under Rs 2,000</option>
+                        <option value="2000-4000">Rs 2,000 - 4,000</option>
+                        <option value="4000+">Above Rs 4,000</option>
+                    </select>
+                    <select id="sortFilter" onchange="applyFilters()">
+                        <option value="">Sort By</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name A-Z</option>
+                        <option value="newest">Newest First</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProductModal()">&times;</span>
+            <div class="product-detail">
+                <div class="product-images">
+                    <img id="product-detail-image" src="" alt="">
+                </div>
+                <div class="product-info">
+                    <h2 id="product-detail-name"></h2>
+                    <div class="price-section">
+                        <span class="current-price" id="product-detail-price"></span>
+                        <span class="original-price" id="product-detail-original"></span>
+                    </div>
+                    <div class="fragrance-family">
+                        <span id="product-detail-family"></span>
+                    </div>
+                    <div class="fragrance-notes">
+                        <h4>Fragrance Notes</h4>
+                        <div class="notes-grid">
+                            <div class="note-item">
+                                <strong>Top Notes:</strong>
+                                <span id="top-notes"></span>
+                            </div>
+                            <div class="note-item">
+                                <strong>Heart Notes:</strong>
+                                <span id="heart-notes"></span>
+                            </div>
+                            <div class="note-item">
+                                <strong>Base Notes:</strong>
+                                <span id="base-notes"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-description">
+                        <p id="product-detail-description"></p>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-primary" onclick="addToCart()">Add to Cart</button>
+                        <button class="btn-primary" onclick="buyNow()">Buy Now</button>
+                        <button class="btn-secondary" onclick="contactWhatsApp()">Contact on WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form">
+                <h2>Welcome Back</h2>
+                <form onsubmit="handleLogin(event)">
+                    <input type="email" id="login-email" placeholder="Email Address" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <p>Don't have an account? <a href="#" onclick="showSignupForm()">Sign Up</a></p>
+                <p><a href="#" onclick="showForgotPassword()">Forgot Password?</a></p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form" class="auth-form hidden">
+                <h2>Create Account</h2>
+                <form onsubmit="handleSignup(event)">
+                    <input type="text" id="signup-name" placeholder="Full Name" required>
+                    <input type="email" id="signup-email" placeholder="Email Address" required>
+                    <input type="password" id="signup-password" placeholder="Password (min 6 characters)" required minlength="6">
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+                <p>Already have an account? <a href="#" onclick="showLoginForm()">Login</a></p>
+            </div>
+
+            <!-- Forgot Password Form -->
+            <div id="forgot-form" class="auth-form hidden">
+                <h2>Reset Password</h2>
+                <form onsubmit="handleForgotPassword(event)">
+                    <input type="email" id="forgot-email" placeholder="Email Address" required>
+                    <button type="submit" class="btn-primary">Send Reset Link</button>
+                </form>
+                <p><a href="#" onclick="showLoginForm()">Back to Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCartModal()">&times;</span>
+            <div class="cart-content">
+                <h2>Shopping Cart</h2>
+                <div id="cart-items"></div>
+                <div class="cart-total">
+                    <h3>Total: Rs <span id="cart-total">0</span></h3>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-primary" onclick="proceedToCheckout()">Proceed to Checkout</button>
+                    <button class="btn-secondary" onclick="clearCart()">Clear Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Page -->
+    <div id="checkout" class="page">
+        <div class="container">
+            <h1>Checkout</h1>
+            <div class="checkout-grid">
+                <div class="checkout-form">
+                    <h2>Delivery Information</h2>
+                    <form onsubmit="placeOrder(event)">
+                        <div class="form-group">
+                            <input type="text" id="customer-name" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="customer-email" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="customer-phone" placeholder="Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="customer-address" placeholder="Complete Delivery Address" required rows="4"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <select id="city" required>
+                                <option value="">Select City</option>
+                                <option value="karachi">Karachi</option>
+                                <option value="lahore">Lahore</option>
+                                <option value="islamabad">Islamabad</option>
+                                <option value="rawalpindi">Rawalpindi</option>
+                                <option value="faisalabad">Faisalabad</option>
+                                <option value="multan">Multan</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="payment-method">
+                            <h3>Payment Method</h3>
+                            <label class="radio-label">
+                                <input type="radio" name="payment" value="cod" checked>
+                                <span>Cash on Delivery</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-whatsapp">Place Order via WhatsApp</button>
+                    </form>
+                </div>
+                
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+                    <div id="checkout-items"></div>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>Rs <span id="checkout-subtotal">0</span></span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery:</span>
+                        <span>Rs <span id="delivery-fee">200</span></span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span>Rs <span id="checkout-total">0</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dashboard -->
+    <div id="dashboard" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>My Account</h1>
+                <button class="btn-secondary" onclick="logout()">Logout</button>
+            </div>
+            <div class="dashboard-content">
+                <div class="dashboard-section">
+                    <h2>Profile Information</h2>
+                    <div id="user-profile"></div>
+                </div>
+                <div class="dashboard-section">
+                    <h2>Order History</h2>
+                    <div id="order-history"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float" onclick="contactWhatsApp()">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LUXE FRAGRANCES</h3>
+                    <p>Premium Fragrances. Delivered Across Pakistan.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Facebook">📘</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" onclick="showHome()">Home</a></li>
+                        <li><a href="#collection" onclick="showCollection()">Shop</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#" onclick="showAuth()">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>WhatsApp: +92 331 5535280</p>
+                    <p>Email: support@luxefragrances.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Luxe Fragrances. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
